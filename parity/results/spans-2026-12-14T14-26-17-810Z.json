@@ -1,0 +1,172 @@
+{
+  "kind": "spans",
+  "source": "indexed",
+  "problem": null,
+  "window": {
+    "fromMs": 1797257460000,
+    "toMs": 1797258060000
+  },
+  "tolerancePct": 5,
+  "minDiff": 3,
+  "aliases": {},
+  "rows": [
+    {
+      "name": "accounting",
+      "datadog": 65,
+      "bronto": 65,
+      "diff": 0,
+      "diffPct": 0,
+      "ok": true
+    },
+    {
+      "name": "ad",
+      "datadog": 483,
+      "bronto": 489,
+      "diff": -6,
+      "diffPct": 1.2,
+      "ok": true
+    },
+    {
+      "name": "agent",
+      "datadog": 630,
+      "bronto": 630,
+      "diff": 0,
+      "diffPct": 0,
+      "ok": true
+    },
+    {
+      "name": "cart",
+      "datadog": 2135,
+      "bronto": 2138,
+      "diff": -3,
+      "diffPct": 0.1,
+      "ok": true
+    },
+    {
+      "name": "checkout",
+      "datadog": 282,
+      "bronto": 282,
+      "diff": 0,
+      "diffPct": 0,
+      "ok": true
+    },
+    {
+      "name": "currency",
+      "datadog": 653,
+      "bronto": 650,
+      "diff": 3,
+      "diffPct": 0.5,
+      "ok": true
+    },
+    {
+      "name": "email",
+      "datadog": 84,
+      "bronto": 84,
+      "diff": 0,
+      "diffPct": 0,
+      "ok": true
+    },
+    {
+      "name": "flagd",
+      "datadog": 8632,
+      "bronto": 8640,
+      "diff": -8,
+      "diffPct": 0.1,
+      "ok": true
+    },
+    {
+      "name": "fraud-detection",
+      "datadog": 43,
+      "bronto": 43,
+      "diff": 0,
+      "diffPct": 0,
+      "ok": true
+    },
+    {
+      "name": "frontend",
+      "datadog": 17013,
+      "bronto": 17044,
+      "diff": -31,
+      "diffPct": 0.2,
+      "ok": true
+    },
+    {
+      "name": "frontend-proxy",
+      "datadog": 19754,
+      "bronto": 19747,
+      "diff": 7,
+      "diffPct": 0,
+      "ok": true
+    },
+    {
+      "name": "frontend-web",
+      "datadog": 11224,
+      "bronto": 11224,
+      "diff": 0,
+      "diffPct": 0,
+      "ok": true
+    },
+    {
+      "name": "image-provider",
+      "datadog": 2527,
+      "bronto": 2547,
+      "diff": -20,
+      "diffPct": 0.8,
+      "ok": true
+    },
+    {
+      "name": "load-generator",
+      "datadog": 1116,
+      "bronto": 1118,
+      "diff": -2,
+      "diffPct": 0.2,
+      "ok": true
+    },
+    {
+      "name": "payment",
+      "datadog": 45,
+      "bronto": 45,
+      "diff": 0,
+      "diffPct": 0,
+      "ok": true
+    },
+    {
+      "name": "product-catalog",
+      "datadog": 6486,
+      "bronto": 6492,
+      "diff": -6,
+      "diffPct": 0.1,
+      "ok": true
+    },
+    {
+      "name": "quote",
+      "datadog": 297,
+      "bronto": 300,
+      "diff": -3,
+      "diffPct": 1,
+      "ok": true
+    },
+    {
+      "name": "recommendation",
+      "datadog": 1585,
+      "bronto": 1585,
+      "diff": 0,
+      "diffPct": 0,
+      "ok": true
+    },
+    {
+      "name": "shipping",
+      "datadog": 219,
+      "bronto": 219,
+      "diff": 0,
+      "diffPct": 0,
+      "ok": true
+    }
+  ],
+  "total": {
+    "datadog": 73273,
+    "bronto": 73342,
+    "diffPct": 0.1
+  },
+  "pass": true
+}

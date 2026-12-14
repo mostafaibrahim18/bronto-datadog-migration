@@ -1,0 +1,56 @@
+# Stage 5: replaces collector/collector-values.yaml. Same Collector, with every
+# Datadog line removed: traces and metrics go to Bronto only.
+# Compare the two files to see exactly what the switch-off changes.
+opentelemetry-collector:
+  resources:
+    limits:
+      memory: 800Mi
+  # The Datadog key is no longer needed.
+  extraEnvs:
+    - name: BRONTO_API_KEY
+      valueFrom:
+        secretKeyRef:
+          name: bronto-secret
+          key: api-key
+  config:
+    connectors:
+      # Hands a copy of every metric to the Bronto pipeline below.
+      forward/bronto: {}
+    receivers:
+      # kind's kubelet certificate has no IP SAN.
+      kubeletstats:
+        insecure_skip_verify: true
+    processors:
+      # Bronto recommends delta temporality; the demo's SDKs send cumulative.
+      cumulativetodelta:
+        initial_value: drop
+      # The demo's own entry is listed again because Helm replaces lists.
+      resource:
+        attributes:
+          - key: service.instance.id
+            from_attribute: k8s.pod.uid
+            action: insert
+          - key: deployment.environment.name
+            value: bronto-cutover
+            action: upsert
+    exporters:
+      otlp_http/bronto:
+        # Appends /v1/traces and /v1/metrics
+        endpoint: https://ingestion.us.bronto.io
+        compression: gzip
+        headers:
+          x-bronto-api-key: ${env:BRONTO_API_KEY}
+        sending_queue:
+          batch: {}
+    service:
+      pipelines:
+        traces:
+          exporters: [debug, span_metrics, otlp_http/bronto]
+        metrics:
+          exporters: [debug, forward/bronto]
+        metrics/bronto:
+          receivers: [forward/bronto]
+          processors: [cumulativetodelta]
+          exporters: [otlp_http/bronto]
+        profiles:
+          exporters: [debug]

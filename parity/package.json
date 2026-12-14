@@ -1,0 +1,11 @@
+{
+  "name": "parity",
+  "private": true,
+  "type": "module",
+  "description": "Parity gate: compare per-service log and span counts between Datadog and Bronto",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "logs": "node compare-logs.mjs",
+    "spans": "node compare-spans.mjs"
+  }
+}

@@ -1,0 +1,22 @@
+# Datadog Agent, Helm chart datadog/datadog 3.282.1 (Agent 7.86.1).
+# Starting point of the migration: Datadog collects every container log.
+datadog:
+  site: datadoghq.com
+  # Created by scripts/secrets.mjs from .env (keys: api-key, app-key)
+  apiKeyExistingSecret: datadog-secret
+  appKeyExistingSecret: datadog-secret
+  clusterName: bronto-cutover
+  kubelet:
+    # kind's kubelet serves a self-signed certificate
+    tlsVerify: false
+  logs:
+    enabled: true
+    containerCollectAll: true
+  # The demo sets OTEL_SERVICE_NAME from a fieldRef, which the Agent can't read,
+  # so logs would fall back to the image name ("demo" for every service).
+  # Take the service tag from the pod's component label instead.
+  podLabelsAsTags:
+    app.kubernetes.io/component: service
+  # The chart deploys the Datadog Operator by default; this tutorial doesn't use it.
+  operator:
+    enabled: false

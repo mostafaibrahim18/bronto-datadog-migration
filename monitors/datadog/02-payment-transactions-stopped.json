@@ -1,0 +1,12 @@
+{
+  "name": "[cutover] Payment transactions stopped",
+  "type": "query alert",
+  "query": "sum(last_5m):sum:demo.payment.transactions{env:bronto-cutover}.as_count() < 1",
+  "message": "No successful payment transaction in 5 minutes, or the metric stopped arriving.",
+  "options": {
+    "thresholds": { "critical": 1 },
+    "notify_no_data": true,
+    "no_data_timeframe": 10
+  },
+  "priority": 2
+}

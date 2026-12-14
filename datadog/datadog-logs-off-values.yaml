@@ -1,0 +1,7 @@
+# Stage 4 layer, replaces datadog/bronto-logs-values.yaml: the OpenTelemetry
+# Collector now ships the container logs to Bronto, so the Agent stops
+# collecting them. Traces and metrics never went through the Agent.
+datadog:
+  logs:
+    enabled: false
+    containerCollectAll: false

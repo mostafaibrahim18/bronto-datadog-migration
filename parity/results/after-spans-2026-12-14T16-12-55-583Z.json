@@ -1,0 +1,150 @@
+{
+  "kind": "after-spans",
+  "baseline": "parity/results/spans-2026-12-14T14-26-17-810Z.json",
+  "window": {
+    "fromMs": 1797263820000,
+    "toMs": 1797264420000
+  },
+  "rows": [
+    {
+      "name": "accounting",
+      "before": 65,
+      "now": 113,
+      "datadogNow": 0,
+      "status": "ok"
+    },
+    {
+      "name": "ad",
+      "before": 489,
+      "now": 472,
+      "datadogNow": 0,
+      "status": "ok"
+    },
+    {
+      "name": "agent",
+      "before": 630,
+      "now": 616,
+      "datadogNow": 0,
+      "status": "ok"
+    },
+    {
+      "name": "cart",
+      "before": 2138,
+      "now": 2399,
+      "datadogNow": 0,
+      "status": "ok"
+    },
+    {
+      "name": "checkout",
+      "before": 282,
+      "now": 494,
+      "datadogNow": 0,
+      "status": "ok"
+    },
+    {
+      "name": "currency",
+      "before": 650,
+      "now": 704,
+      "datadogNow": 0,
+      "status": "ok"
+    },
+    {
+      "name": "email",
+      "before": 84,
+      "now": 148,
+      "datadogNow": 0,
+      "status": "ok"
+    },
+    {
+      "name": "flagd",
+      "before": 8640,
+      "now": 8847,
+      "datadogNow": 0,
+      "status": "ok"
+    },
+    {
+      "name": "fraud-detection",
+      "before": 43,
+      "now": 75,
+      "datadogNow": 0,
+      "status": "ok"
+    },
+    {
+      "name": "frontend",
+      "before": 17044,
+      "now": 17317,
+      "datadogNow": 0,
+      "status": "ok"
+    },
+    {
+      "name": "frontend-proxy",
+      "before": 19747,
+      "now": 19783,
+      "datadogNow": 0,
+      "status": "ok"
+    },
+    {
+      "name": "frontend-web",
+      "before": 11224,
+      "now": 11195,
+      "datadogNow": 0,
+      "status": "ok"
+    },
+    {
+      "name": "image-provider",
+      "before": 2547,
+      "now": 2472,
+      "datadogNow": 0,
+      "status": "ok"
+    },
+    {
+      "name": "load-generator",
+      "before": 1118,
+      "now": 1195,
+      "datadogNow": 0,
+      "status": "ok"
+    },
+    {
+      "name": "payment",
+      "before": 45,
+      "now": 77,
+      "datadogNow": 0,
+      "status": "ok"
+    },
+    {
+      "name": "product-catalog",
+      "before": 6492,
+      "now": 6578,
+      "datadogNow": 0,
+      "status": "ok"
+    },
+    {
+      "name": "quote",
+      "before": 300,
+      "now": 336,
+      "datadogNow": 0,
+      "status": "ok"
+    },
+    {
+      "name": "recommendation",
+      "before": 1585,
+      "now": 1573,
+      "datadogNow": 0,
+      "status": "ok"
+    },
+    {
+      "name": "shipping",
+      "before": 219,
+      "now": 263,
+      "datadogNow": 0,
+      "status": "ok"
+    }
+  ],
+  "total": {
+    "before": 73342,
+    "now": 74657,
+    "datadogNow": 0
+  },
+  "missing": [],
+  "pass": true
+}

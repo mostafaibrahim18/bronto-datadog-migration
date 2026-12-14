@@ -1,0 +1,15 @@
+# Secrets: never commit real keys
+.env
+*.env.local
+
+# Node
+node_modules/
+
+# Delivery zips
+*.zip
+
+# Local kube config copies
+kubeconfig*
+
+# Local screenshots for the article (kept out of the repo)
+screenshots/

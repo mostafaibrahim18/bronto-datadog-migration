@@ -1,0 +1,21 @@
+{
+  "datadog_id": 354032403,
+  "name": "[cutover] Checkout p95 latency",
+  "type": "query alert",
+  "query": "percentile(last_5m):p95:trace.server.request{service:checkout,env:bronto-cutover} > 0.5",
+  "message": "Checkout p95 latency above 500 ms for 5 minutes.",
+  "options": {
+    "thresholds": {
+      "critical": 0.5
+    },
+    "notify_no_data": false,
+    "notify_audit": false,
+    "new_host_delay": 300,
+    "include_tags": true
+  },
+  "priority": 3,
+  "tags": [
+    "cutover:bronto",
+    "env:bronto-cutover"
+  ]
+}

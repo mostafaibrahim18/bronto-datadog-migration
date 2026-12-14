@@ -1,0 +1,11 @@
+{
+  "name": "[cutover] Checkout p95 latency",
+  "type": "query alert",
+  "query": "percentile(last_5m):p95:{{APM_METRIC}}{service:checkout,env:bronto-cutover} > 0.5",
+  "message": "Checkout p95 latency above 500 ms for 5 minutes.",
+  "options": {
+    "thresholds": { "critical": 0.5 },
+    "notify_no_data": false
+  },
+  "priority": 3
+}

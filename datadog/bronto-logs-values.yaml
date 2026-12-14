@@ -1,0 +1,21 @@
+# Layer on top of datadog-values.yaml to send a copy of every log to Bronto.
+# Datadog keeps receiving everything. Transition only: remove this file once
+# logs move to the OpenTelemetry Collector.
+datadog:
+  env:
+    # Required when additional_endpoints is set. The transport applies to
+    # Datadog and Bronto alike, so Datadog's own log path switches to HTTPS too.
+    - name: DD_LOGS_CONFIG_FORCE_USE_HTTP
+      value: "true"
+    # [{"api_key": ..., "Host": "ingestion.us.bronto.io", "Port": 443, "is_reliable": true}]
+    # Kept in a Secret (created by scripts/secrets.mjs) because it holds the API key.
+    - name: DD_LOGS_CONFIG_ADDITIONAL_ENDPOINTS
+      valueFrom:
+        secretKeyRef:
+          name: bronto-secret
+          key: logs-additional-endpoints
+  # Bronto takes the dataset from the log's service tag and the collection from
+  # its source tag. A br_collection tag overrides the collection: here it comes
+  # from a label on the namespace, so every demo service lands in one collection.
+  namespaceLabelsAsTags:
+    bronto.io/collection: br_collection

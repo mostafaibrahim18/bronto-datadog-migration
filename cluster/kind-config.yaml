@@ -1,0 +1,6 @@
+# kind v0.33.0, single node. The default node image is fixed by the kind release.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: bronto-cutover
+nodes:
+  - role: control-plane

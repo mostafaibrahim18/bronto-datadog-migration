@@ -1,0 +1,23 @@
+{
+  "datadog_id": 354032401,
+  "name": "[cutover] Payment failures in logs",
+  "type": "log alert",
+  "query": "logs(\"service:payment status:warn kube_namespace:otel-demo\").index(\"*\").rollup(\"count\").last(\"5m\") > 3",
+  "message": "More than 3 failed payment charges in 5 minutes. The payment service logs every failed charge at warn level.",
+  "options": {
+    "thresholds": {
+      "critical": 3
+    },
+    "enable_logs_sample": true,
+    "notify_no_data": false,
+    "notify_audit": false,
+    "new_host_delay": 300,
+    "include_tags": true,
+    "groupby_simple_monitor": false
+  },
+  "priority": 2,
+  "tags": [
+    "cutover:bronto",
+    "env:bronto-cutover"
+  ]
+}

@@ -1,0 +1,28 @@
+# OpenTelemetry Demo, Helm chart open-telemetry/opentelemetry-demo 0.42.8 (demo 3.1.0).
+# Pin the chart version: exporter and processor names change between releases
+# (for example otlp -> otlp_grpc, spanmetrics -> span_metrics).
+
+# Datadog and Bronto replace the demo's built-in backends, so turn them off
+# to save memory on a laptop.
+jaeger:
+  enabled: false
+prometheus:
+  enabled: false
+grafana:
+  enabled: false
+opensearch:
+  enabled: false
+
+opentelemetry-collector:
+  config:
+    service:
+      pipelines:
+        # Helm replaces lists instead of merging them, so each exporter list
+        # is written out in full. Batch 1: nothing leaves the cluster yet.
+        # Batch 3 adds the Datadog and Bronto exporters here.
+        traces:
+          exporters: [debug, span_metrics]
+        metrics:
+          exporters: [debug]
+        logs:
+          exporters: [debug]

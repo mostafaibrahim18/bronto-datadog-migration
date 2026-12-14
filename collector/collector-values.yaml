@@ -1,0 +1,83 @@
+# Layer on top of demo/otel-demo-values.yaml: the demo's own OpenTelemetry
+# Collector sends every trace and metric to Datadog and to Bronto.
+# Logs stay on the Datadog Agent until stage 4 (see collector/collector-logs-values.yaml).
+opentelemetry-collector:
+  # The Datadog exporter and the extra pipelines need more headroom than the
+  # demo's 400Mi default. memory_limiter scales with this limit.
+  resources:
+    limits:
+      memory: 800Mi
+  # Keys come from Secrets created by scripts/secrets.mjs, never from this file.
+  extraEnvs:
+    - name: DD_API_KEY
+      valueFrom:
+        secretKeyRef:
+          name: datadog-secret
+          key: api-key
+    - name: BRONTO_API_KEY
+      valueFrom:
+        secretKeyRef:
+          name: bronto-secret
+          key: api-key
+  config:
+    connectors:
+      # Computes Datadog APM stats (hits, errors, latency) from the spans.
+      datadog/connector: {}
+      # Hands a copy of every metric to the Bronto-only pipeline below.
+      forward/bronto: {}
+    receivers:
+      # kind's kubelet certificate has no IP SAN, so pod CPU/memory scraping
+      # fails TLS verification (same reason the Datadog Agent uses tlsVerify: false).
+      kubeletstats:
+        insecure_skip_verify: true
+    processors:
+      # Bronto recommends delta temporality; the demo's SDKs send cumulative.
+      cumulativetodelta:
+        initial_value: drop
+      # Tag everything from this cluster so it can be told apart from other
+      # sources with the same service names (Datadog shows it as env:bronto-cutover).
+      # The demo's own entry is listed again because Helm replaces lists.
+      resource:
+        attributes:
+          - key: service.instance.id
+            from_attribute: k8s.pod.uid
+            action: insert
+          - key: deployment.environment.name
+            value: bronto-cutover
+            action: upsert
+    exporters:
+      datadog/exporter:
+        api:
+          site: datadoghq.com
+          key: ${env:DD_API_KEY}
+      otlp_http/bronto:
+        # Appends /v1/traces and /v1/metrics
+        endpoint: https://ingestion.us.bronto.io
+        compression: gzip
+        headers:
+          x-bronto-api-key: ${env:BRONTO_API_KEY}
+        # Bronto batches inside the exporter instead of a batch processor.
+        sending_queue:
+          batch: {}
+    service:
+      pipelines:
+        # Helm replaces lists instead of merging them, so the demo's own
+        # entries (debug, span_metrics) are listed again.
+        traces:
+          exporters: [debug, span_metrics, datadog/connector, datadog/exporter, otlp_http/bronto]
+        # Datadog takes cumulative metrics as they are.
+        metrics:
+          exporters: [debug, datadog/exporter, forward/bronto]
+        # Bronto gets the same metrics, converted to delta.
+        metrics/bronto:
+          receivers: [forward/bronto]
+          processors: [cumulativetodelta]
+          exporters: [otlp_http/bronto]
+        # APM stats computed by the Datadog connector go to Datadog only.
+        metrics/datadog-apm:
+          receivers: [datadog/connector]
+          exporters: [datadog/exporter]
+        # The demo's profiling backend (firepit) is off by default; stop the
+        # exporter from retrying a host that doesn't exist.
+        profiles:
+          exporters: [debug]

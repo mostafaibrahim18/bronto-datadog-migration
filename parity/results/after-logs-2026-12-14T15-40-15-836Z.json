@@ -1,0 +1,136 @@
+{
+  "kind": "after-logs",
+  "baseline": "parity/results/logs-2026-12-14T14-26-43-970Z.json",
+  "window": {
+    "fromMs": 1797261900000,
+    "toMs": 1797262500000
+  },
+  "rows": [
+    {
+      "name": "accounting",
+      "before": 42,
+      "now": 44,
+      "datadogNow": 0,
+      "status": "ok"
+    },
+    {
+      "name": "ad",
+      "before": 212,
+      "now": 238,
+      "datadogNow": 0,
+      "status": "ok"
+    },
+    {
+      "name": "agent",
+      "before": 270,
+      "now": 252,
+      "datadogNow": 0,
+      "status": "ok"
+    },
+    {
+      "name": "astronomy-db",
+      "before": 4,
+      "now": 4,
+      "datadogNow": 0,
+      "status": "ok"
+    },
+    {
+      "name": "cart",
+      "before": 1740,
+      "now": 1804,
+      "datadogNow": 0,
+      "status": "ok"
+    },
+    {
+      "name": "email",
+      "before": 41,
+      "now": 44,
+      "datadogNow": 0,
+      "status": "ok"
+    },
+    {
+      "name": "fraud-detection",
+      "before": 21,
+      "now": 22,
+      "datadogNow": 0,
+      "status": "ok"
+    },
+    {
+      "name": "frontend",
+      "before": 2179,
+      "now": 2272,
+      "datadogNow": 0,
+      "status": "ok"
+    },
+    {
+      "name": "image-provider",
+      "before": 2467,
+      "now": 2744,
+      "datadogNow": 0,
+      "status": "ok"
+    },
+    {
+      "name": "kafka",
+      "before": 461,
+      "now": 456,
+      "datadogNow": 0,
+      "status": "ok"
+    },
+    {
+      "name": "opamp-server",
+      "before": 161,
+      "now": 160,
+      "datadogNow": 0,
+      "status": "ok"
+    },
+    {
+      "name": "opentelemetry-collector-contrib",
+      "before": 1766,
+      "now": 0,
+      "datadogNow": 0,
+      "status": "gone (expected)"
+    },
+    {
+      "name": "payment",
+      "before": 42,
+      "now": 44,
+      "datadogNow": 0,
+      "status": "ok"
+    },
+    {
+      "name": "quote",
+      "before": 100,
+      "now": 113,
+      "datadogNow": 0,
+      "status": "ok"
+    },
+    {
+      "name": "recommendation",
+      "before": 527,
+      "now": 528,
+      "datadogNow": 0,
+      "status": "ok"
+    },
+    {
+      "name": "shipping",
+      "before": 224,
+      "now": 251,
+      "datadogNow": 0,
+      "status": "ok"
+    },
+    {
+      "name": "valkey-cart",
+      "before": 10,
+      "now": 10,
+      "datadogNow": 0,
+      "status": "ok"
+    }
+  ],
+  "total": {
+    "before": 10267,
+    "now": 8986,
+    "datadogNow": 0
+  },
+  "missing": [],
+  "pass": true
+}

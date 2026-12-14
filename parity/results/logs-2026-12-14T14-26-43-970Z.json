@@ -1,0 +1,157 @@
+{
+  "kind": "logs",
+  "window": {
+    "fromMs": 1797257460000,
+    "toMs": 1797258060000
+  },
+  "tolerancePct": 5,
+  "minDiff": 3,
+  "aliases": {
+    "otel-collector-agent": "opentelemetry-collector-contrib"
+  },
+  "exclusions": [],
+  "rows": [
+    {
+      "name": "accounting",
+      "datadog": 42,
+      "bronto": 42,
+      "diff": 0,
+      "diffPct": 0,
+      "ok": true
+    },
+    {
+      "name": "ad",
+      "datadog": 209,
+      "bronto": 212,
+      "diff": -3,
+      "diffPct": 1.4,
+      "ok": true
+    },
+    {
+      "name": "agent",
+      "datadog": 270,
+      "bronto": 270,
+      "diff": 0,
+      "diffPct": 0,
+      "ok": true
+    },
+    {
+      "name": "astronomy-db",
+      "datadog": 4,
+      "bronto": 4,
+      "diff": 0,
+      "diffPct": 0,
+      "ok": true
+    },
+    {
+      "name": "cart",
+      "datadog": 1742,
+      "bronto": 1740,
+      "diff": 2,
+      "diffPct": 0.1,
+      "ok": true
+    },
+    {
+      "name": "email",
+      "datadog": 41,
+      "bronto": 41,
+      "diff": 0,
+      "diffPct": 0,
+      "ok": true
+    },
+    {
+      "name": "fraud-detection",
+      "datadog": 21,
+      "bronto": 21,
+      "diff": 0,
+      "diffPct": 0,
+      "ok": true
+    },
+    {
+      "name": "frontend",
+      "datadog": 2172,
+      "bronto": 2179,
+      "diff": -7,
+      "diffPct": 0.3,
+      "ok": true
+    },
+    {
+      "name": "image-provider",
+      "datadog": 2467,
+      "bronto": 2467,
+      "diff": 0,
+      "diffPct": 0,
+      "ok": true
+    },
+    {
+      "name": "kafka",
+      "datadog": 461,
+      "bronto": 461,
+      "diff": 0,
+      "diffPct": 0,
+      "ok": true
+    },
+    {
+      "name": "opamp-server",
+      "datadog": 160,
+      "bronto": 161,
+      "diff": -1,
+      "diffPct": 0.6,
+      "ok": true
+    },
+    {
+      "name": "opentelemetry-collector-contrib",
+      "datadog": 1766,
+      "bronto": 1766,
+      "diff": 0,
+      "diffPct": 0,
+      "ok": true
+    },
+    {
+      "name": "payment",
+      "datadog": 42,
+      "bronto": 42,
+      "diff": 0,
+      "diffPct": 0,
+      "ok": true
+    },
+    {
+      "name": "quote",
+      "datadog": 99,
+      "bronto": 100,
+      "diff": -1,
+      "diffPct": 1,
+      "ok": true
+    },
+    {
+      "name": "recommendation",
+      "datadog": 528,
+      "bronto": 527,
+      "diff": 1,
+      "diffPct": 0.2,
+      "ok": true
+    },
+    {
+      "name": "shipping",
+      "datadog": 222,
+      "bronto": 224,
+      "diff": -2,
+      "diffPct": 0.9,
+      "ok": true
+    },
+    {
+      "name": "valkey-cart",
+      "datadog": 10,
+      "bronto": 10,
+      "diff": 0,
+      "diffPct": 0,
+      "ok": true
+    }
+  ],
+  "total": {
+    "datadog": 10256,
+    "bronto": 10267,
+    "diffPct": 0.1
+  },
+  "pass": true
+}
