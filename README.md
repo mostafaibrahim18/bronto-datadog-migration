@@ -1,8 +1,12 @@
 # Moving Off Datadog Without a Blind Spot
 
-Companion repo for the tutorial **Moving Off Datadog Without a Blind Spot: A Side-by-Side Cutover to Bronto on Kubernetes**.
+Move a running Kubernetes app from Datadog to [Bronto](https://www.bronto.io) one signal at a time, with both backends live and a measured parity check before every switch-off.
 
-A running Kubernetes app, the [OpenTelemetry Demo](https://opentelemetry.io/docs/demo/) on kind, moves from Datadog to [Bronto](https://www.bronto.io) one signal at a time. Both backends stay live during the move, and nothing in Datadog is switched off until a measured check shows Bronto sees the same data.
+The app is the [OpenTelemetry Demo](https://opentelemetry.io/docs/demo/) on kind: a shop with 17 services and a load generator. It starts fully on Datadog and ends fully on Bronto, in five stages that follow three rules:
+
+- **Copy first, cut later.** Every log, trace and metric goes to both backends during the overlap.
+- **One signal at a time.** Logs move first, then traces and metrics, each with its own check.
+- **Measure before you switch.** A signal leaves Datadog only after both tools report the same counts and fire the same alerts.
 
 ![Architecture: the demo's services feed the Datadog Agent and the OpenTelemetry Collector, which send each signal to Datadog and Bronto. Numbers show the up.mjs stage that adds each path.](docs/images/architecture.png)
 
