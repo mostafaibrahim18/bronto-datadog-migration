@@ -91,4 +91,4 @@ Each check compares Bronto's count per service in a fresh 10-minute window that 
 
 ¹ The one service that stopped is `opentelemetry-collector-contrib`, the Collector's own logs, which the Collector does not tail. Without them the totals are 8,501 before and 8,986 now. Every other service kept its dataset in Bronto.
 
-During both switches Bronto received data every minute: about 800 to 1,000 log lines and about 7,000 spans per minute. The payment transactions metric missed one minute (15:41) while the new Collector started, because `cumulativetodelta` drops the first reading after a restart; the 5-minute monitor stayed OK.
+During both switches Bronto received data every minute. Per-minute counts in Bronto from 15:10 to 16:10 UTC: 725 to 1,125 log lines (collection `otel-demo`) and 5,185 to 8,815 spans (`deployment.environment.name = bronto-cutover`), with no empty minute. The lowest span minute, 15:23, is the stage 4 rollout. The payment transactions metric missed one minute (15:41) while the new Collector started, because `cumulativetodelta` drops the first reading after a restart; the 5-minute monitor stayed OK.
