@@ -2,11 +2,11 @@
 
 Move a running Kubernetes app from Datadog to [Bronto](https://www.bronto.io) one signal at a time, with both backends live and a measured parity check before every switch-off.
 
-The app is the [OpenTelemetry Demo](https://opentelemetry.io/docs/demo/) on kind: a shop with 17 services and a load generator. It starts fully on Datadog and ends fully on Bronto, in five stages that follow three rules:
+The app is the [OpenTelemetry Demo](https://opentelemetry.io/docs/demo/) on kind: a shop with more than a dozen services and a load generator. It starts fully on Datadog and ends fully on Bronto, in five stages that follow three rules:
 
 - **Copy first, cut later.** Every log, trace and metric goes to both backends during the overlap.
-- **One signal at a time.** Logs move first, then traces and metrics, each with its own check.
-- **Measure before you switch.** A signal leaves Datadog only after both tools report the same counts and fire the same alerts.
+- **Move one signal at a time.** Logs move first, then traces and metrics, each with its own check.
+- **Check before switching off.** A signal leaves Datadog only after both tools report the same counts and fire the same alerts.
 
 ![Architecture: the demo's services feed the Datadog Agent and the OpenTelemetry Collector, which send each signal to Datadog and Bronto. Numbers show the up.mjs stage that adds each path.](docs/images/architecture.png)
 
@@ -25,6 +25,7 @@ The app is the [OpenTelemetry Demo](https://opentelemetry.io/docs/demo/) on kind
   6. [Switching Datadog off](#6-switching-datadog-off)
 - [Rollback](#rollback)
 - [Gotchas](#gotchas)
+- [Not covered](#not-covered)
 - [Clean up](#clean-up)
 
 ## Results
@@ -33,8 +34,8 @@ Measured on this repo's kind cluster on 2026-12-14. Full tables and raw output a
 
 | Check | Datadog | Bronto | Result |
 |---|---:|---:|---|
-| Log lines, 17 services, 14:11–14:21 UTC | 10,256 | 10,267 | 0.1% apart, max 1.4% per service |
-| Spans, 19 services, same window | 73,273 | 73,342 | 0.1% apart, max 1.2% per service |
+| Log lines, 17 services, 14:11–14:21 UTC | 10,256 | 10,267 | About 0.1% apart, max 1.4% per service |
+| Spans, 19 services, same window | 73,273 | 73,342 | About 0.1% apart, max 1.2% per service |
 | `paymentFailure` fault at 100% | 2 alerts fired | 2 alerts fired | Same alerts in both tools |
 | After stage 4 (logs) | 0 logs | 16 of 17 services | Only the Collector's own logs stopped, as expected |
 | After stage 5 (traces, metrics) | 0 spans | 19 of 19 services | Bronto received data every minute |
@@ -256,9 +257,14 @@ node scripts/datadog-monitors.mjs unmute
 - **Service tags decide dataset names.** Without `podLabelsAsTags`, the demo's services fall back to the image name and land in one dataset called `demo`.
 - **Fields change names.** Agent logs carry `Log:service`; Collector logs carry `Resource:service.name`. OpenTelemetry attributes always carry the `Resource:` prefix in Bronto filters.
 - **Bronto monitor windows start at 5 minutes**, so an alert can fire a few minutes later than a 1-minute Datadog monitor.
+- **The latency SLO can't page fast.** It alerts on budget burn over 28 days. For quick paging on slowdowns, add a 5-minute metric monitor on the span-metrics latency metric (`traces.span.metrics.duration`), which Bronto already receives.
 - **The Collector doesn't ship its own logs.** The logs preset skips its own files so it never reads its own output in a loop.
 - **Restarting the Collector costs one metrics minute**, because `cumulativetodelta` drops the first reading after a restart. A 5-minute monitor rides through it.
 - **Log history doesn't move.** Bronto doesn't backfill; ingest accepts events up to 2 hours old. Keep Datadog's archive for as long as your retention rules require.
+
+## Not covered
+
+Dashboards, alert routing to PagerDuty or Slack, Datadog log pipelines and facets, RUM, and synthetics. Those are the next things to move once the signals are across.
 
 ## Clean up
 
